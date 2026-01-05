@@ -1,0 +1,141 @@
+  @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Fredoka:wght@600&family=Quicksand:wght@700&display=swap');
+
+        :root {
+            --bg-color: #e1ad01;
+            --accent-color: #f3e1e0;
+        }
+
+        body {
+            background-color: #d09a2e;
+            background-image: 
+                radial-gradient(rgba(255,255,255,0.3) 20%, transparent 20%),
+                radial-gradient(rgba(255,255,255,0.3) 20%, transparent 20%);
+            background-position: 0 0, 30px 30px; 
+            background-size: 60px 60px;
+            color: white;
+            font-family: 'Fredoka', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+            min-height: 100vh; 
+        }
+
+        .credits {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7); 
+            font-weight: normal;
+            letter-spacing: 0.5px;
+            z-index: 100; /* Ensures it stays above the background */
+        }
+
+        .credits a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .credits a:hover {
+            text-decoration: underline;
+        }
+
+        .title-container {
+            margin-top: 40px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .title-img {
+            max-width: 400px; 
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .title-img:hover {
+            transform: scale(1.015); /* Tilts or grows slightly when hovered */
+        }
+
+        .title-img:active {
+            transform: scale(0.9) translateY(5px);
+            transition: transform 0.1s;
+        }
+
+        .instructions {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 2px dashed white;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .photostrip {
+            width: 364px; 
+            height: 1090px; 
+            background-image: url('/static/IMG_9900.PNG');
+            background-size: 100% 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 29px; 
+            gap: 22px; 
+            position: relative;
+        }
+
+        .slot {
+            width: 350px; 
+            height: 290px; 
+            background-color: #474747;
+            position: relative;
+            overflow: hidden;
+            z-index: -1; 
+            transition: all 0.3s;
+        }
+
+        #live-webcam, .captured-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.1);
+            transform-origin: center
+        }
+
+        .controls {
+            margin-top: 42px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        #download-btn, #retake-btn {
+            display: none; /* START HIDDEN */
+            padding: 18px 45px;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 42px;
+            border: 3px solid rgb(0, 0, 0);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        #download-btn {
+            background-color: #b2deea !important; 
+            color: #003049;
+        }
+
+        #retake-btn {
+            background-color: #cbe1b2 !important;
+            color: #1b4332;
+        }
+
+        #download-btn:hover, #retake-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+        }

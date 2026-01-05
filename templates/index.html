@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Usagi Photobooth</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="credits">
+        made by Joshlene (GitHub: <a href="https://github.com/grow-javamoss-easily" target="_blank">grow-javamoss-easily</a>)
+    </div>
+
+    <div class="title-container">
+    <img src="/static/usagi_pb_title.PNG" 
+         alt="Usagi Photobooth" 
+         class="title-img" 
+         style="cursor: pointer;" 
+         onclick="playTitleSound()">
+    </div>
+
+    <div class="instructions">
+        To activate: (1) peace sign, (2) hand heart, and (3) smile!
+    </div>
+    
+    <div class="photostrip">
+        <div class="slot" id="slot-1"><div id="content-1"></div></div>
+        <div class="slot" id="slot-2"><div id="content-2"></div></div>
+        <div class="slot" id="slot-3"><div id="content-3"></div></div>
+    </div>
+
+    <div class="controls">
+        <a href="/download_strip" id="download-btn">DOWNLOAD</a>
+        <button id="retake-btn" onclick="retakePhotos()" style="display:none;">RETAKE</button>
+    </div>
+
+    <img src="{{ url_for('live_feed') }}" id="live-webcam" style="display:none;">
+
+    <audio id="usagi-singing" src="/static/usagi_singing.mp3"></audio>
+
+    <script>
+        const webcam = document.getElementById('live-webcam');
+        let cameraOn = true;
+      
+        async function updateBooth() {
+            const response = await fetch('/get_state');
+            const data = await response.json();
+            const current = data.current_slot;
+
+            const downloadBtn = document.getElementById('download-btn');
+            const retakeBtn = document.getElementById('retake-btn');
+
+            for (let i = 1; i <= 3; i++) {
+                const content = document.getElementById(`content-${i}`);
+
+                if (i === current) {
+                    content.appendChild(webcam);
+                    webcam.style.display = 'block';
+                } else if (i < current && !content.querySelector('.captured-img')) {
+                    const imgPath = `/static/slot_${i}.jpg?t=${Date.now()}`;
+                    content.innerHTML = `<img src="${imgPath}" class="captured-img">`;
+                }
+            }
+
+            if (current > 3) {
+                if (cameraOn) {
+                    await fetch('/stop_camera');
+                    cameraOn = false;
+                    downloadBtn.style.display = 'inline-block';
+                    retakeBtn.style.display = 'inline-block'; 
+                    webcam.style.display = 'none'; 
+                }
+            }
+        }
+
+    async function retakePhotos() {
+        await fetch('/reset_booth');
+        cameraOn = true;
+
+        // Immediately hide buttons
+        document.getElementById('download-btn').style.display = 'none';
+        document.getElementById('retake-btn').style.display = 'none';
+            
+        // Clear content 
+        for (let i = 1; i <= 3; i++) {
+            document.getElementById(`content-${i}`).innerHTML = "";
+        }
+    }
+    setInterval(updateBooth, 150);
+
+    function playTitleSound() {
+        const audio = document.getElementById('usagi-singing');
+        audio.currentTime = 0; // Reset to start so you can spam it
+        audio.play();
+    }
+    </script>
+</body>
+</html>
